@@ -1,5 +1,13 @@
 # PodCore – Release Notes
 
+## v2.16.56 – verlässlichere Editoren und Audio-Schnittlisten
+
+Der Episoden-Editor speichert Änderungen nach einer kurzen Schreibpause automatisch. Beim Wechsel des Dokuments in einen Hintergrundtab wird ein zusätzlicher Speicherversuch gestartet. Der sichtbare Status, der manuelle Speichern-Button und Strg/⌘+S bleiben erhalten; eine laufende Speicherung setzt neuere Änderungen nicht fälschlich auf „gespeichert“.
+
+Der Audio-Editor unterstützt jetzt neben Punktmarken auch semantische Bereichsmarker mit Start- und Endzeit. JSON-Schnittplan, Audition-CSV und Schnittlisten-PDF verwenden die Bereichsdauer, während die Audiodatei selbst unverändert bleibt. Die vorhandenen Markerformate bleiben rückwärtskompatibel.
+
+Die PDF-Layout-Auswahl meldet Lade-, Fehler- und Leerzustände verständlich und ist mit einem zugänglichen Label versehen. Die Recherche, Quellen und die Abgrenzung größerer Folgearbeiten stehen in [`docs/UX-ROADMAP-2.16.56.md`](docs/UX-ROADMAP-2.16.56.md).
+
 ## v2.16.55 – ruhigeres UI und klarere Orientierung
 
 Die Anwendung zeigt oberhalb von Unterseiten eine kompakte Kontextleiste mit Arbeitsgruppe und aktivem Bereich. Das reduziert den Orientierungsaufwand, ohne eine zweite Navigation einzuführen. Die semantische Disclosure-Navigation bleibt mit `aria-expanded`, `aria-controls` und `aria-current` bedienbar; Menüs werden nicht mit der komplexeren ARIA-Menu-Rolle überladen.

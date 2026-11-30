@@ -77,6 +77,10 @@ export default function Layout() {
       event.preventDefault();
       setCollapsed(false);
       if (isMobileViewport) setMobileOpen(true);
+      // Ist die Sidebar bereits offen, darf der Fokus nicht erst auf den
+      // nächsten Timer warten. Der Timer bleibt als Fallback für den Render
+      // nach dem Ausklappen beziehungsweise Öffnen des mobilen Drawers.
+      menuSearchRef.current?.focus({ preventScroll: true });
       window.setTimeout(() => menuSearchRef.current?.focus(), 60);
     };
     document.addEventListener('keydown', handleShortcut);

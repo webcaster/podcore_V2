@@ -1,6 +1,6 @@
 {
   "name": "podcore-client",
-  "version": "2.16.55",
+  "version": "2.16.56",
   "description": "PodCore Frontend",
   "type": "module",
   "scripts": {

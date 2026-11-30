@@ -480,7 +480,7 @@ const wikiData: WikiCategory[] = [
         content: [
           {
             heading: 'Waveform bearbeiten',
-            text: 'Öffnen Sie in der Media Library den Tab Audio-Editor und wählen Sie eine Audiodatei. Die einfache Ansicht führt durch Anhören, Marken oder Kommentare setzen und Schnittliste exportieren. Sie verändert die Audiodatei nicht. Neue Marken und Kommentare werden direkt gespeichert; Bezeichnungs- und Typfilter ändern nur die Anzeige, nicht den vollständigen Export. Ungültige Zeitpunkte und fehlgeschlagene Datenladungen werden sichtbar abgefangen.',
+            text: 'Öffnen Sie in der Media Library den Tab Audio-Editor und wählen Sie eine Audiodatei. Die einfache Ansicht führt durch Anhören, Marken oder Kommentare setzen und Schnittliste exportieren. Sie verändert die Audiodatei nicht. Neben Punktmarken können Sie jetzt einen Bereich mit Start- und Endzeit anlegen. Neue Marken und Kommentare werden direkt gespeichert; Bezeichnungs- und Typfilter ändern nur die Anzeige, nicht den vollständigen Export. Ungültige Zeitpunkte und fehlgeschlagene Datenladungen werden sichtbar abgefangen.',
           },
           {
             heading: 'Regions und erweiterte Werkzeuge',
@@ -914,6 +914,15 @@ const wikiData: WikiCategory[] = [
     icon: <Package size={16} />,
     color: 'text-text-secondary',
     articles: [
+      {
+        id: 'v2-16-56',
+        title: 'v2.16.56 · Verlässlichere Editoren und Audio-Schnittlisten',
+        summary: 'Autosave im Episoden-Editor, Bereichsmarker im Audio-Editor und verständlichere PDF-Layout-Zustände.',
+        icon: <CheckCircle size={16} />,
+        tags: ['aktuell', 'v2.16.56', 'editor', 'autosave', 'audio', 'pdf'],
+        compact: true,
+        content: [{ text: 'Der Episoden-Editor speichert nach einer kurzen Schreibpause automatisch und versucht beim Wechsel in einen Hintergrundtab erneut zu speichern. Der manuelle Speicherbutton und Strg/⌘+S bleiben erhalten. Der Audio-Editor unterstützt semantische Bereichsmarker mit Start und Ende; Schnittliste, JSON und Audition-CSV übernehmen deren Dauer. Die PDF-Layout-Auswahl zeigt Lade-, Fehler- und Leerzustände verständlich an. Details und Quellen stehen in docs/UX-ROADMAP-2.16.56.md.' }],
+      },
       {
         id: 'v2-16-55',
         title: 'v2.16.55 · Ruhigeres UI und klare Orientierung',

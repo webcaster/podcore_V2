@@ -187,6 +187,7 @@ export default function EpisodeDetailPage() {
   const [focusMode, setFocusMode] = useState(false);
   const [showPdfOptions, setShowPdfOptions] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
+  const [changeTick, setChangeTick] = useState(0);
   const changeRevision = useRef(0);
   const savingRef = useRef(false);
   const saveHandlerRef = useRef<() => Promise<boolean>>(async () => false);
@@ -878,7 +879,11 @@ export default function EpisodeDetailPage() {
       .finally(() => setIsLoading(false));
   }, [id]);
 
-  const markDirty = () => { changeRevision.current += 1; setIsDirty(true); };
+  const markDirty = () => {
+    changeRevision.current += 1;
+    setIsDirty(true);
+    setChangeTick(tick => tick + 1);
+  };
 
   const handleImportFromHub = async (silent: boolean | unknown = false) => {
     const quiet = silent === true;
@@ -1023,6 +1028,25 @@ export default function EpisodeDetailPage() {
     finally { savingRef.current = false; setIsSaving(false); }
   };
   saveHandlerRef.current = handleSave;
+
+  // Kurzes debounce-Autosave: Der manuelle Speichern-Button und Strg/⌘+S
+  // bleiben erhalten. Sichtbarkeitsswechsel speichern zusätzlich, weil
+  // beforeunload auf mobilen Browsern nicht zuverlässig ausgelöst wird.
+  useEffect(() => {
+    if (!isDirty || changeTick === 0 || !can('canEditEpisodes')) return;
+    const timer = window.setTimeout(() => { void saveHandlerRef.current(); }, 1400);
+    return () => window.clearTimeout(timer);
+  }, [changeTick, isDirty, can]);
+
+  useEffect(() => {
+    const saveWhenHidden = () => {
+      if (document.visibilityState === 'hidden' && isDirty && can('canEditEpisodes')) {
+        void saveHandlerRef.current();
+      }
+    };
+    document.addEventListener('visibilitychange', saveWhenHidden);
+    return () => document.removeEventListener('visibilitychange', saveWhenHidden);
+  }, [isDirty, can]);
 
   const handleExportPdf = async () => {
     if (!id) return;

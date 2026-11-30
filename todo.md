@@ -1,5 +1,9 @@
 # Offene Releasepunkte
 
+- [x] v2.16.56: Recherche zu Progressive Disclosure, Writing-Editoren, Audio-Workflows, PDF-Qualität und barrierearmen Formularen dokumentiert.
+- [x] v2.16.56: Episoden-Autosave mit debounce und visibilitychange ergänzt; manuelles Speichern, Rollen, Offlinefähigkeit und Backupwege erhalten.
+- [x] v2.16.56: Semantische Range-Marker mit Start-/Endzeit und rückwärtskompatiblen Schnittlisten-/DAW-Exporten ergänzt.
+- [x] v2.16.56: PDF-Layout-Auswahl mit zugänglichem Label und verständlichen Lade-, Fehler- und Leerzuständen verbessert.
 - [x] v2.16.55: Kontextleiste für aktuelle Arbeitsbereiche, ruhigere Karten-/Seitenkopf-Hierarchie und verständlichere Dashboard-Arbeitsschritte ergänzt; persönliche Dashboard-Anpassungen und semantische Navigation erhalten.
 - [x] v2.16.54: Navigation nach Arbeitsbereichen gruppiert, Menüsuche und Direktlinks ergänzt, Sidebar-Identität stabilisiert, Episoden-Erstellung vereinfacht, Editor-Fokusmodus und sichere Speicher-/PDF-Aktionen umgesetzt sowie einfache Audioansicht tatsächlich in die Media Library eingebunden.
 - [x] v2.16.54: Ruhigere Karten-/Editorflächen und eigenständig kontrastierende Sidebarfarben umgesetzt; In-App-Wiki und Bedienanleitung aktualisiert; echte Browser-, Audio- und Exportprüfungen mit isolierten Testdaten ausgeführt.

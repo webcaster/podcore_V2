@@ -9,8 +9,9 @@ import { api } from '../lib/api';
 
 interface Marker {
   id: string;
-  type: 'cut' | 'comment' | 'start' | 'end' | 'chapter';
+  type: 'cut' | 'comment' | 'start' | 'end' | 'chapter' | 'range';
   time: number;
+  endTime?: number;
   label: string;
   color: string;
   createdAt: string;
@@ -43,6 +44,7 @@ interface AudioEditorProps {
 
 const MARKER_TYPES = [
   { value: 'cut', label: 'Schnittmarke', color: '#ef4444', icon: '✂' },
+  { value: 'range', label: 'Bereich', color: '#eab308', icon: '▰' },
   { value: 'chapter', label: 'Kapitel', color: '#3b82f6', icon: '📖' },
   { value: 'start', label: 'Start', color: '#22c55e', icon: '▶' },
   { value: 'end', label: 'Ende', color: '#f97316', icon: '⏹' },
@@ -80,7 +82,7 @@ export default function AudioEditor({ asset, onClose, onSaved, embedded = false 
   const [loadError, setLoadError] = useState<string | null>(null);
   const [showMarkerForm, setShowMarkerForm] = useState(false);
   const [showCommentForm, setShowCommentForm] = useState(false);
-  const [markerForm, setMarkerForm] = useState({ type: 'cut', label: '', time: 0 });
+  const [markerForm, setMarkerForm] = useState({ type: 'cut', label: '', time: 0, endTime: 0 });
   const [commentForm, setCommentForm] = useState({ text: '', time: 0 });
   const [showMarkerList, setShowMarkerList] = useState(true);
   const [showCommentList, setShowCommentList] = useState(true);
@@ -299,18 +301,24 @@ export default function AudioEditor({ asset, onClose, onSaved, embedded = false 
       return;
     }
     const typeInfo = MARKER_TYPES.find(t => t.value === markerForm.type) || MARKER_TYPES[0];
+    const endTime = markerForm.type === 'range' ? (markerForm.endTime || currentTime) : undefined;
+    if (markerForm.type === 'range' && (!validTime(endTime as number) || (endTime as number) <= time)) {
+      setSaveError(`Bitte für einen Bereich ein Ende nach dem Start angeben: ${timeHelp}.`);
+      return;
+    }
     await runDataAction('add-marker', async () => {
       // api.post gibt direkt data.data zurück
       const newMarker = await api.post<any>(`/media/${asset.id}/markers/add`, {
         type: markerForm.type,
         label: markerForm.label.trim() || typeInfo.label,
         time,
+        ...(endTime != null ? { endTime } : {}),
         color: typeInfo.color,
       });
       if (!newMarker) throw new Error('Die Marke wurde vom Server nicht bestätigt.');
       setMarkers(prev => [...prev, newMarker].sort((a, b) => a.time - b.time));
       setShowMarkerForm(false);
-      setMarkerForm({ type: 'cut', label: '', time: 0 });
+      setMarkerForm({ type: 'cut', label: '', time: 0, endTime: 0 });
     }, 'Marke gespeichert.');
   };
 
@@ -426,7 +434,7 @@ export default function AudioEditor({ asset, onClose, onSaved, embedded = false 
   const getCutListEntries = () => [
     ...markers.map(marker => ({
       time: marker.time,
-      end: marker.time,
+      end: marker.endTime != null ? marker.endTime : marker.time,
       type: MARKER_TYPES.find(item => item.value === marker.type)?.label || marker.type,
       label: marker.label || MARKER_TYPES.find(item => item.value === marker.type)?.label || marker.type,
       description: marker.userName ? `Erstellt von ${marker.userName}` : '',
@@ -671,7 +679,7 @@ export default function AudioEditor({ asset, onClose, onSaved, embedded = false 
                   return (
                     <button
                       key={m.id}
-                      title={`${typeInfo?.label || m.type}: ${m.label} @ ${formatTime(m.time)}`}
+                      title={`${typeInfo?.label || m.type}: ${m.label} @ ${formatTime(m.time)}${m.endTime != null ? `–${formatTime(m.endTime)}` : ''}`}
                       aria-label={`Zu ${m.label || typeInfo?.label} bei ${formatTime(m.time)} springen`}
                       onClick={() => seekToTime(m.time)}
                       className="absolute top-0 -translate-x-1/2 text-xs hover:scale-125 transition-transform"
@@ -838,7 +846,7 @@ export default function AudioEditor({ asset, onClose, onSaved, embedded = false 
                   />
                 </div>
                 <div>
-                  <label htmlFor={`marker-time-${asset.id}`} className="label text-xs">Zeitpunkt (Sekunden)</label>
+                  <label htmlFor={`marker-time-${asset.id}`} className="label text-xs">Start (Sekunden)</label>
                   <input
                     id={`marker-time-${asset.id}`}
                     disabled={dataBusy}
@@ -856,10 +864,28 @@ export default function AudioEditor({ asset, onClose, onSaved, embedded = false 
                   <p id={`marker-time-help-${asset.id}`} className="text-xs text-text-muted mt-1">{timeHelp}</p>
                   <button type="button" disabled={!isReady || dataBusy} onClick={() => setMarkerForm(p => ({ ...p, time: currentTime }))} className="text-xs text-accent-purple mt-1 hover:underline">Aktuelle Position übernehmen</button>
                 </div>
+                {markerForm.type === 'range' && (
+                  <div>
+                    <label htmlFor={`marker-end-time-${asset.id}`} className="label text-xs">Ende (Sekunden)</label>
+                    <input
+                      id={`marker-end-time-${asset.id}`}
+                      disabled={dataBusy}
+                      required
+                      min={markerForm.time || 0}
+                      max={duration > 0 ? duration : undefined}
+                      type="number"
+                      step="any"
+                      value={Number.isFinite(markerForm.endTime) ? markerForm.endTime : ''}
+                      onChange={e => setMarkerForm(p => ({ ...p, endTime: e.target.valueAsNumber }))}
+                      className="input text-sm"
+                    />
+                    <button type="button" disabled={!isReady || dataBusy} onClick={() => setMarkerForm(p => ({ ...p, endTime: currentTime }))} className="text-xs text-accent-purple mt-1 hover:underline">Aktuelle Position als Ende</button>
+                  </div>
+                )}
               </div>
               <div className="flex gap-2">
-                <button type="submit" disabled={!canChangeData || !validTime(markerForm.time)} className="btn-primary text-sm">{pendingAction === 'add-marker' ? 'Speichert…' : 'Marke hinzufügen'}</button>
-                <button type="button" disabled={dataBusy} onClick={() => { setShowMarkerForm(false); setMarkerForm({ type: 'cut', label: '', time: 0 }); editorRef.current?.focus(); }} className="btn-secondary text-sm">Abbrechen</button>
+                <button type="submit" disabled={!canChangeData || !validTime(markerForm.time) || (markerForm.type === 'range' && (!validTime(markerForm.endTime) || markerForm.endTime <= markerForm.time))} className="btn-primary text-sm">{pendingAction === 'add-marker' ? 'Speichert…' : 'Marke hinzufügen'}</button>
+                <button type="button" disabled={dataBusy} onClick={() => { setShowMarkerForm(false); setMarkerForm({ type: 'cut', label: '', time: 0, endTime: 0 }); editorRef.current?.focus(); }} className="btn-secondary text-sm">Abbrechen</button>
               </div>
             </form>
           )}
