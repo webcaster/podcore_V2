@@ -915,6 +915,15 @@ const wikiData: WikiCategory[] = [
     color: 'text-text-secondary',
     articles: [
       {
+        id: 'v2-16-57',
+        title: 'v2.16.57 · Klarer Produktionsfluss ohne KI',
+        summary: 'Dashboard und Episoden-Editor führen jetzt in vier verständlichen Phasen durch die Produktion.',
+        icon: <CheckCircle size={16} />,
+        tags: ['aktuell', 'v2.16.57', 'ui', 'ux', 'workflow', 'editor'],
+        compact: true,
+        content: [{ text: 'Der neue Produktionsfluss auf dem Dashboard führt über Importieren, Bearbeiten, Prüfen und Veröffentlichen direkt zu den passenden Bereichen. Im Episoden-Editor bündeln die Hauptphasen Vorbereiten, Skript, Produktion und Veröffentlichen die bisher gleichrangigen Detailbereiche. Die Detailtabs bleiben vollständig erhalten. Die Verbesserung übernimmt keine KI-Funktionen und verändert weder Rollen, Berechtigungen noch Offline- und Backup-Funktionen.' }],
+      },
+      {
         id: 'v2-16-56',
         title: 'v2.16.56 · Verlässlichere Editoren und Audio-Schnittlisten',
         summary: 'Autosave im Episoden-Editor, Bereichsmarker im Audio-Editor und verständlichere PDF-Layout-Zustände.',

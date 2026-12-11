@@ -1,5 +1,13 @@
 # PodCore – Release Notes
 
+## v2.16.57 – klarer Produktionsfluss ohne KI
+
+Das Dashboard bietet einen persönlichen Vier-Schritte-Produktionsfluss: **Importieren**, **Bearbeiten**, **Prüfen** und **Veröffentlichen**. Die Schritte führen direkt in die vorhandenen PodCore-Bereiche und ergänzen die bisherigen Schnellaktionen, ohne Rollen, Rechte oder Offline-Funktionen zu verändern.
+
+Der Episoden-Editor besitzt zusätzlich eine Hauptnavigation mit **Vorbereiten**, **Skript**, **Produktion** und **Veröffentlichen**. Die bisherigen Detailtabs bleiben vollständig verfügbar und sind als Detailwerkzeuge klar darunter eingeordnet. So wird der häufige Weg kürzer, ohne die fachlichen Möglichkeiten zu entfernen.
+
+Die Umsetzung orientiert sich an nicht-KI-basierten RØDECaster-Studio-Konzepten wie einem linearen Import-/Bearbeiten-/Prüfen-/Exportfluss, Versionen und klar getrennten Arbeitsbereichen. KI-Transkription, KI-Editierassistent und synthetische Sprachkorrekturen wurden bewusst nicht übernommen. Details und Quellen stehen in [`docs/UX-ROADMAP-2.16.57.md`](docs/UX-ROADMAP-2.16.57.md).
+
 ## v2.16.56 – verlässlichere Editoren und Audio-Schnittlisten
 
 Der Episoden-Editor speichert Änderungen nach einer kurzen Schreibpause automatisch. Beim Wechsel des Dokuments in einen Hintergrundtab wird ein zusätzlicher Speicherversuch gestartet. Der sichtbare Status, der manuelle Speichern-Button und Strg/⌘+S bleiben erhalten; eine laufende Speicherung setzt neuere Änderungen nicht fälschlich auf „gespeichert“.

@@ -46,8 +46,9 @@ export default function Dashboard() {
   const [storageSetupRequired, setStorageSetupRequired] = useState(false);
 
   // Dashboard-Anpassung
-  const DEFAULT_WIDGETS = ['stats', 'approvals', 'online_users', 'podcast_episodes', 'podigee', 'editorial', 'quickactions', 'tutorial_cloud'];
+  const DEFAULT_WIDGETS = ['production_flow', 'stats', 'approvals', 'online_users', 'podcast_episodes', 'podigee', 'editorial', 'quickactions', 'tutorial_cloud'];
   const WIDGET_LABELS: Record<string, string> = {
+    production_flow: 'Produktionsablauf',
     stats: 'Statistik-Kacheln',
     approvals: 'Freigabe-Anfragen',
     online_users: 'Online-Nutzer',
@@ -938,6 +939,42 @@ export default function Dashboard() {
     );
   };
 
+  // ─── Widget: Klarer Produktionsfluss ──────────────────────────────────────
+  // RØDE-inspiriert, aber vollständig ohne KI: Importieren, bearbeiten,
+  // prüfen und veröffentlichen bleiben als vier eindeutige Arbeitsphasen.
+  const renderProductionFlow = () => {
+    const steps = [
+      { label: 'Importieren', hint: 'Audio und Assets', icon: <Download size={17} />, to: '/media', tone: 'text-accent-blue' },
+      { label: 'Bearbeiten', hint: 'Episode und Skript', icon: <BookOpen size={17} />, to: recentEpisodes[0]?.id ? `/episodes/${recentEpisodes[0].id}` : '/episodes', tone: 'text-accent-purple' },
+      { label: 'Prüfen', hint: 'Audio-Abnahme', icon: <Headphones size={17} />, to: '/media', tone: 'text-accent-orange' },
+      { label: 'Veröffentlichen', hint: 'Freigabe und Planung', icon: <CheckCircle size={17} />, to: '/episodes', tone: 'text-accent-green' },
+    ];
+    return (
+      <div key="production_flow" className="card border-accent-purple/25 bg-gradient-to-br from-surface-raised/80 to-obsidian-900">
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <h2 className="section-title mb-1">Dein Produktionsfluss</h2>
+            <p className="text-xs text-text-muted">Ein klarer Weg von der Aufnahme bis zur fertigen Episode – ohne Umwege.</p>
+          </div>
+          <span className="hidden sm:inline-flex text-[11px] text-accent-purple border border-accent-purple/30 rounded-full px-2 py-1">4 Schritte</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">
+          {steps.map((step, index) => (
+            <Link key={step.label} to={step.to} className="group relative flex items-center gap-3 rounded-xl border border-surface-border bg-obsidian-800/70 px-3 py-3 hover:border-accent-purple/50 hover:bg-obsidian-700/70 transition-colors">
+              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-overlay ${step.tone}`}>{step.icon}</span>
+              <span className="min-w-0">
+                <span className="block text-[10px] uppercase tracking-wide text-text-muted">0{index + 1}</span>
+                <span className="block text-sm font-medium text-text-primary truncate">{step.label}</span>
+                <span className="block text-xs text-text-muted truncate">{step.hint}</span>
+              </span>
+              {index < steps.length - 1 && <span className="absolute -right-2 z-10 hidden xl:block text-text-muted">›</span>}
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   // ─── Widget: Online-Nutzer ────────────────────────────────────────────────
   const renderOnlineUsers = () => (
     <div key="online_users" className="card">
@@ -1011,6 +1048,7 @@ export default function Dashboard() {
 
   // ─── Widget-Map ───────────────────────────────────────────────────────────
   const widgetRenderers: Record<string, () => React.ReactNode> = {
+    production_flow: renderProductionFlow,
     stats: renderStats,
     approvals: renderApprovals,
     online_users: renderOnlineUsers,

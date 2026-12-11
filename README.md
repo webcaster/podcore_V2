@@ -2,11 +2,19 @@
 
 **PodCore** ist eine umfassende, selbstgehostete Webanwendung zur professionellen Verwaltung von Podcasts. Entwickelt für Podcast-Produzenten, Redaktionen und Agenturen, vereint PodCore alle Aspekte der Podcast-Produktion in einem zentralen Tool: Von der ersten Idee über die Redaktionsplanung, Sponsoren-Verwaltung und Skript-Erstellung bis hin zur fertigen Episode.
 
-**Aktuelle Version: 2.16.56**
+**Aktuelle Version: 2.16.57**
 
 *Erstellt von Maximilian Hartwich - Medien der Sinne (https://medien-der-sinne.de)*
 
 ---
+
+## Neu in v2.16.57: klarer Produktionsfluss ohne KI
+
+Das Dashboard führt mit **Dein Produktionsfluss** in vier eindeutigen Schritten durch die tägliche Arbeit: Importieren, Bearbeiten, Prüfen und Veröffentlichen. Die Schnellwege öffnen direkt die Media Library, die zuletzt bearbeitete Episode, die Audio-Abnahme oder die Episodenübersicht. Das Widget bleibt persönlich sortier- und ausblendbar.
+
+Der Episoden-Editor bündelt seine vorhandenen Detailbereiche zusätzlich in die vier Hauptphasen **Vorbereiten**, **Skript**, **Produktion** und **Veröffentlichen**. Die Detailtabs bleiben vollständig erhalten, erscheinen aber klar als Werkzeuge unterhalb des Hauptflusses. KI-Transkription, KI-Editierassistent und synthetische Sprachkorrekturen sind nicht Bestandteil dieser Version.
+
+Die Recherche, Quellen und bewusst nicht in diesem Patch enthaltenen größeren Folgearbeiten stehen in [`docs/UX-ROADMAP-2.16.57.md`](docs/UX-ROADMAP-2.16.57.md).
 
 ## Neu in v2.16.56: verlässlichere Editoren und Audio-Schnittlisten
 

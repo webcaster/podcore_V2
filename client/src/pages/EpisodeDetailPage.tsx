@@ -75,6 +75,13 @@ const EDITOR_TABS = [
 ] as const;
 type EditorTab = typeof EDITOR_TABS[number]['key'];
 
+const EDITOR_STAGES = [
+  { key: 'prepare', label: 'Vorbereiten', hint: 'Grunddaten und Recherche', tabs: ['meta', 'hub'] as EditorTab[] },
+  { key: 'write', label: 'Skript', hint: 'Ablauf und Sprechertext', tabs: ['script'] as EditorTab[] },
+  { key: 'produce', label: 'Produktion', hint: 'Aufnahme, Technik und Werbung', tabs: ['production', 'technical', 'ads'] as EditorTab[] },
+  { key: 'publish', label: 'Veröffentlichen', hint: 'Show-Notes, Abnahme und Freigabe', tabs: ['shownotes', 'workflow'] as EditorTab[] },
+] as const;
+
 // ── Rich Text Toolbar ──────────────────────────────────────────────────────
 function RichTextToolbar({ targetRef }: { targetRef: React.RefObject<HTMLDivElement | null> }) {
   const exec = (cmd: string, value?: string) => {
@@ -1411,7 +1418,36 @@ export default function EpisodeDetailPage() {
         </div>
       )}
 
-      {/* Tabs */}
+      {/* Klarer Hauptfluss: vier Phasen statt einer langen, gleichgewichteten Tab-Leiste. */}
+      <nav aria-label="Episoden-Produktionsfluss" className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        {EDITOR_STAGES.map((stage, index) => {
+          const availableTabs = stage.tabs.filter(tab => visibleEditorTabs.some(item => item.key === tab));
+          if (!availableTabs.length) return null;
+          const isActive = availableTabs.includes(activeTab as EditorTab);
+          const targetTab = availableTabs.includes(activeTab as EditorTab) ? activeTab as EditorTab : availableTabs[0];
+          return (
+            <button
+              key={stage.key}
+              type="button"
+              onClick={() => selectTab(targetTab)}
+              className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${isActive ? 'border-accent-purple/60 bg-accent-purple/15' : 'border-surface-border bg-surface-raised/50 hover:border-accent-purple/40'}`}
+              aria-current={isActive ? 'step' : undefined}
+            >
+              <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${isActive ? 'bg-accent-purple text-white' : 'bg-surface-overlay text-text-muted'}`}>{index + 1}</span>
+              <span className="min-w-0">
+                <span className="block text-sm font-medium text-text-primary truncate">{stage.label}</span>
+                <span className="block text-[11px] text-text-muted truncate">{stage.hint}</span>
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Detail tabs bleiben für präzise Arbeit verfügbar, sind aber klar als Werkzeuge eingeordnet. */}
+      <div className="flex items-center gap-2 px-1 pt-1">
+        <span className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">Details</span>
+        <span className="h-px flex-1 bg-surface-border" />
+      </div>
       <nav aria-label="Episoden-Arbeitsbereiche" className="editor-tabs flex gap-1 p-1 rounded-xl flex-wrap">
         {visibleEditorTabs.map(tab => (
           <button

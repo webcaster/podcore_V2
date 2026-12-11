@@ -1,5 +1,7 @@
 # Offene Releasepunkte
 
+- [x] v2.16.57: RØDE-Studio als nicht-KI-Referenz geprüft, einen linearen Dashboard-Produktionsfluss ergänzt und die Episoden-Editorbereiche in vier verständliche Hauptphasen gruppiert.
+- [x] v2.16.57: Wiki, README, Changelog, UX-Roadmap und Bedienungsanleitung aktualisiert; bestehende Rollen, Berechtigungen, Offlinefähigkeit, Backups und Detailwerkzeuge erhalten.
 - [x] v2.16.56: Recherche zu Progressive Disclosure, Writing-Editoren, Audio-Workflows, PDF-Qualität und barrierearmen Formularen dokumentiert.
 - [x] v2.16.56: Episoden-Autosave mit debounce und visibilitychange ergänzt; manuelles Speichern, Rollen, Offlinefähigkeit und Backupwege erhalten.
 - [x] v2.16.56: Semantische Range-Marker mit Start-/Endzeit und rückwärtskompatiblen Schnittlisten-/DAW-Exporten ergänzt.
